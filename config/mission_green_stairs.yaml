@@ -1,0 +1,29 @@
+schema_version: 1
+name: green_then_left_stairs
+description: 先去轮椅后方绿色箱子，再左转到北侧楼梯口。
+
+scene:
+  start: [0.0, 0.0]
+  instruction: 去绿色箱子旁边
+  target_color: green
+  target: [11.0, 4.0, 0.45]
+  decoys:
+    - [9.0, 0.0, blue]
+    - [7.0, -1.5, red]
+
+goals:
+  - id: green_behind_wheelchair
+    kind: tracked_target
+    label: 轮椅后方绿色箱子
+    standoff: 0.9
+    max_retries: 1
+    on_failure: abort
+
+  - id: left_stairs
+    kind: pose
+    label: 上楼楼梯口
+    # 楼梯第一段占 y=11.84..13.84；南侧 (10.7,10.5) 为楼梯入口前的空闲区，
+    # 离楼梯/墙体约 1.3m，A* 在 0.8m 安全膨胀下可到达。
+    pose: [10.7, 10.5]
+    max_retries: 1
+    on_failure: abort

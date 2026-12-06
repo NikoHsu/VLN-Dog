@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# VLM 模型权重
+models/
+*.safetensors
+*.bin
+.voice_env/
+
+# 阶段输出：只提交导航运行所需的 Stage 5 地图
+output/*
+!output/stage5/
+output/stage5/*
+!output/stage5/hospital_grid.npy
+!output/stage5/hospital_grid_meta.json
+logs/
+
+# 医院原厂材质（约 1 GB，用 README 坑 32 的恢复脚本按需下载）
+assets/Materials/
+
+# 临时文件
+*.log
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+
+# 本地工具配置
+.agents/
+.aws/
+.codex/
+
+# 文档

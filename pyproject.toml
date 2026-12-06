@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm-dog"
+version = "0.1.0"
+description = "VLM视觉语言模型驱动的四足机器狗导航项目"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.12"
+authors = [{ name = "k" }]
+
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "opencv-python>=4.10",
+    "pyyaml>=6.0",
+    "transformers>=4.46",
+    "accelerate>=1.0",
+    "qwen-vl-utils>=0.0.8",
+    "pillow>=10.0",
+    "matplotlib>=3.9",
+    "tqdm>=4.66",
+    "scipy>=1.13",
+    "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "ipython>=8.0"]
+voice = ["faster-whisper>=1.2", "piper-tts>=1.8"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.setuptools.packages.find]
+where = ["src"]

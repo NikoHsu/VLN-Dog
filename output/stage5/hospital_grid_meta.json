@@ -1,0 +1,21 @@
+{
+  "source": "/home/k/vlm-dog/assets/hospital_local.usda",
+  "min_x": -47.03275488115828,
+  "min_y": -4.011506979517402,
+  "max_x": 29.119357884736978,
+  "max_y": 38.18930155525371,
+  "resolution": 0.1,
+  "floor_z": 0.0010006103515626213,
+  "shape": [
+    423,
+    762
+  ],
+  "floor_components": 67,
+  "instances": 1230,
+  "meshes": 1525,
+  "triangles": 1422628,
+  "section_segments": 150271,
+  "free_cells": 141303,
+  "obstacle_cells": 51588,
+  "elapsed_s": 4.36
+}

@@ -1,0 +1,36 @@
+voice:
+  worker_python: /home/k/miniconda3/envs/vlm_env/bin/python
+
+  asr:
+    model: base
+    device: cpu
+    compute_type: int8
+    language: zh
+    beam_size: 1
+    vad_filter: true
+    cpu_threads: 4
+    initial_prompt: "导航目的地：护士站、病房、一号病房、二号病房、三号病房、走廊尽头的门、走廊尽头的房间、饮水机、自动售货机、上楼楼梯、下楼楼梯、起点。结束导航、停止、退出导航。"
+
+  audio:
+    sample_rate: 16000
+    channels: 1
+    device: plughw:1,7
+    energy_threshold: 80
+    start_chunks: 2
+    end_silence_s: 0.8
+    min_speech_s: 0.35
+    max_utterance_s: 8.0
+    pre_roll_s: 0.25
+
+  tts:
+    worker_python: /home/k/miniconda3/envs/vlm_env/bin/python
+    model_path: /home/k/vlm-dog/models/piper/zh_CN-huayan-medium.onnx
+    config_path: /home/k/vlm-dog/models/piper/zh_CN-huayan-medium.onnx.json
+    playback_backend: pulse
+    length_scale: 1.0
+    volume: 1.0
+    max_pending: 4
+    echo_cooldown_s: 2.0
+    echo_memory_s: 15.0
+    echo_similarity: 0.72
+    echo_min_chars: 6

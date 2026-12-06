@@ -1,0 +1,139 @@
+schema_version: 1
+
+# 语音/文本导航使用的固定目的地注册表。
+# pose: 直接导航到固定坐标。
+# target: 固定物体坐标 + 停靠距离，运行时从机器人当前位姿计算停靠点。
+destinations:
+  - id: start
+    label: 起点
+    aliases: [起点, 出发点, 初始位置, 返回起点]
+    kind: pose
+    pose: [0.0, 0.0]
+    description: 医院大厅默认起点。
+
+  - id: nurse_station
+    label: 护士站
+    aliases: [护士站, 护士台, 前台, 接待台, 接待处]
+    kind: pose
+    pose: [4.0, 1.8]
+    vlm_target: [4.0, 2.2, 0.9]
+    vlm_instruction: 去护士站旁边
+    description: 大厅接待台前的可通行停靠点。
+
+  - id: ward
+    label: 病房
+    aliases: [病房, 住院病房, 病床]
+    kind: pose
+    pose: [-10.97, 10.77]
+    vlm_target: [-11.583, 12.463, 0.651]
+    vlm_instruction: 去病房旁边。目标是病房内的病床：框住完整病床区域，不要框椅子、床头柜或门外走廊。
+    description: 按配置顺序编号的病房实例；支持“第3个病房/3号病房”。
+    instances:
+      - id: ward_1
+        label: 一号病房
+        approach: [-10.97, 10.77]
+        vlm_target: [-11.583, 12.463, 0.651]
+        description: 西侧走廊南段病房。
+      - id: ward_2
+        label: 二号病房
+        approach: [-32.24, 14.27]
+        vlm_target: [-32.239, 16.071, 0.446]
+        description: 西侧走廊中段病房。
+      - id: ward_3
+        label: 三号病房
+        approach: [-43.72, 19.90]
+        vlm_target: [-44.823, 17.999, 0.446]
+        description: 地图最西侧病房。
+      - id: ward_4
+        label: 四号病房
+        approach: [19.89, 16.36]
+        vlm_target: [15.952, 15.669, 0.446]
+        description: 北侧走廊西段病房。
+      - id: ward_5
+        label: 五号病房
+        approach: [12.01, 18.63]
+        vlm_target: [15.952, 19.322, 0.446]
+        description: 北侧走廊中段病房。
+      - id: ward_6
+        label: 六号病房
+        approach: [21.15, 13.04]
+        vlm_target: [26.078, 13.908, 0.652]
+        description: 东北侧走廊病房。
+      - id: ward_7
+        label: 七号病房
+        approach: [21.40, 6.11]
+        vlm_target: [25.604, 6.111, 0.251]
+        description: 东侧走廊南段病房。
+      - id: ward_8
+        label: 八号病房
+        approach: [-37.64, 27.17]
+        vlm_target: [-32.239, 27.166, 0.446]
+        description: 西北侧走廊病房。
+
+  - id: corridor_end_door
+    label: 走廊尽头的门
+    aliases: [走廊尽头的门, 走廊尽头的房间, 走廊尽头门, 尽头的门, 最里面的门, 走廊尽头的房门]
+    kind: pose
+    pose: [20.5, 5.5]
+    vlm_target: [22.711, 5.531, 1.128]
+    vlm_instruction: 去走廊尽头的门旁边。目标是走廊尽头、画面中距离最远的一扇完整门，框住完整门框和门板；不要框近处门、垃圾桶或墙。
+    description: 东侧走廊尽头可见的房门；用于从楼梯口继续剧情。
+
+  - id: left_stairs
+    label: 上楼楼梯口
+    aliases: [上楼, 上楼楼梯, 上楼楼梯口, 上楼梯, 楼梯, 楼梯口, 左侧楼梯, 左边的楼梯, 北侧楼梯]
+    kind: pose
+    pose: [10.7, 10.5]
+    vlm_target: [10.719, 12.838, 1.076]
+    vlm_instruction: 去上楼的楼梯口旁边。目标是向上的完整楼梯：框住从最下面一级台阶到上方平台、包含两侧扶手的整个台阶区域；不要框左侧空墙、天花板或单个扶手。
+    description: 北侧上楼楼梯第一段入口前；只到楼梯口，不执行爬楼。
+    instances:
+      - id: north_hall
+        approach: [10.7, 10.5]
+        vlm_target: [10.719, 12.838, 1.076]
+
+  - id: west_stairs
+    label: 下楼楼梯口
+    aliases: [下楼, 下楼楼梯, 下楼楼梯口, 下楼梯, 西侧楼梯, 西侧楼梯口, 左侧远处楼梯, 左侧远处楼梯口, 远处楼梯, 地图左边楼梯, 大厅左边楼梯]
+    kind: pose
+    pose: [-39.5, 6.5]
+    vlm_target: [-41.281, 6.509, 0.076]
+    vlm_instruction: 去下楼的楼梯口旁边。目标是在两张担架病床旁边的向下楼梯入口：框住楼梯开口、下行台阶和两侧扶手区域；不要框担架、空墙、天花板或单个扶手。
+    description: 地图左下角两张担架病床旁的下楼楼梯入口；只到楼梯口，不执行下楼。
+    instances:
+      - id: west_hall
+        approach: [-39.5, 6.5]
+        vlm_target: [-41.281, 6.509, 0.076]
+
+  - id: water_dispenser
+    label: 饮水机
+    aliases: [饮水机, 饮用水, 接水处, 水机]
+    kind: pose
+    pose: [-3.85, -0.42]
+    vlm_target: [-3.553, -1.523, 0.745]
+    vlm_instruction: 去饮水机旁边
+    vlm_enabled: false
+    description: 起点西侧角落的饮水机前方停靠点。
+    instances:
+      - id: near_start
+        approach: [-3.85, -0.42]
+        vlm_target: [-3.553, -1.523, 0.745]
+      - id: west_hall
+        approach: [-31.363, 5.254]
+        vlm_target: [-32.363, 5.854, 0.745]
+
+  - id: vending_machine
+    label: 自动售货机
+    aliases: [自动售货机, 售货机, 贩卖机, 自动贩卖机, 饮料机]
+    kind: pose
+    pose: [11.79, 3.11]
+    vlm_target: [12.487, 3.208, 0.916]
+    vlm_instruction: 去自动售货机旁边
+    description: 绿色箱子附近、轮椅后方的饮料自动售货机前方停靠点。
+    instances:
+      - id: near_green_box
+        approach: [11.79, 3.11]
+        vlm_target: [12.487, 3.208, 0.916]
+      - id: west_hall
+        approach: [-31.398, 4.088]
+        vlm_target: [-31.998, 4.088, 0.916]

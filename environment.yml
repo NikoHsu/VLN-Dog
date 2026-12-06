@@ -1,0 +1,24 @@
+name: vlm-dog
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.26
+  - pyyaml>=6.0
+  - opencv>=4.10
+  - scipy>=1.13
+  - shapely>=2.0
+  - matplotlib>=3.9
+  - tqdm>=4.66
+  - pip:
+      - torch>=2.4
+      - torchvision>=0.19
+      - transformers>=4.46
+      - accelerate>=1.0
+      - qwen-vl-utils>=0.0.8
+      - pillow>=10.0

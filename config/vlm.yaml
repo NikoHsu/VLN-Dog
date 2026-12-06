@@ -1,0 +1,39 @@
+# VLM 模型配置
+# 支持 Qwen2.5-VL 系列和 InternVL2 系列
+
+vlm:
+  # 模型选择
+  model_name: "Qwen/Qwen2.5-VL-7B-Instruct"
+
+  # 推理参数
+  inference:
+    max_new_tokens: 1024
+    do_sample: false
+
+  # 显存优化（4090 16GB 需开启）
+  memory:
+    load_in_4bit: true
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_use_double_quant: true
+
+  # 输入
+  input:
+    image_size: [336, 336]       # Qwen2.5-VL 推荐分辨率
+    max_images_per_query: 3      # 每次 VLM 调用的最大图像数
+
+  # Prompt 模板
+  prompt:
+    system: |
+      你是一个四足机器狗的视觉导航助手。
+      根据相机图像和用户指令，识别场景中的目标物体和障碍物。
+      输出以下 JSON，注意：不需要判断 left/right 方向（方向由后续程序计算）：
+      {
+        "target_object": "目标物体名称（如'红色箱子'）或 null",
+        "target_position": "画面中的大致位置描述（如'中央偏右'/'左下角'）",
+        "target_bbox": [x1, y1, x2, y2],
+        "obstacles": ["障碍物描述"],
+        "action": "move_forward / stop / approach",
+        "reasoning": "简短推理说明（说明你看到了什么）"
+      }
+      target_bbox 是目标外接框，坐标归一化到 [0, 1]；找不到目标时填 null。
+    user_template: "指令: {instruction}\n请分析当前场景并输出JSON。"

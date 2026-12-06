@@ -1,0 +1,32 @@
+# Unitree Go2 机器人配置
+# Isaac Lab 内置 UNITREE_GO2_CFG，这里仅定义项目级覆写参数
+
+robot:
+  model: "unitree_go2"
+  usd_asset: "UNITREE_GO2_CFG"
+
+  # 初始状态
+  init_state:
+    pos: [0.0, 0.0, 0.35]    # x, y, z (m)
+    rot: [0.0, 0.0, 0.0, 1.0] # quaternion wxyz
+
+  # 关节默认位置 (站姿)
+  default_joint_pos:
+    thigh: 0.8       # rad
+    calf: -1.5       # rad
+
+  # 运动参数
+  locomotion:
+    max_linear_velocity: 1.0     # m/s
+    max_angular_velocity: 1.5    # rad/s
+    base_height_target: 0.33     # m
+
+  # 传感器挂载
+  sensors:
+    camera:
+      type: "rgbd"
+      resolution: [640, 480]
+      fov: 90                    # degrees
+      position: [0.35, 0.0, 0.05]  # relative to base
+    imu:
+      enabled: true

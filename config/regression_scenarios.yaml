@@ -1,0 +1,64 @@
+schema_version: 1
+
+# 当前阶段的不回退门槛。最终目标仍是终点误差 <= 0.35 m，待步态和
+# 控制频率优化后再收紧；不得通过移动目标箱或删除干扰物来通过。
+thresholds:
+  localization_error_m_max: 0.60
+  final_goal_distance_m_max: 0.40
+  max_collision_steps: 0
+  min_upright: 0.95
+  truth_xy_tolerance_m: 0.001
+  decoy_xy_tolerance_m: 0.01
+  expected_bbox_source: color_mask
+
+scenarios:
+  - name: red_open
+    instruction: 去红色箱子旁边
+    target_color: red
+    target_truth: [7.0, 1.5, 0.45]
+    decoys: []
+    metrics: output/stage7/multicolor_red_regression/end_to_end_metrics.json
+
+  - name: blue_with_decoys
+    instruction: 去蓝色箱子旁边
+    target_color: blue
+    target_truth: [9.0, 0.0, 0.45]
+    decoys:
+      - position: [7.0, -1.5, 0.45]
+        color: red
+      - position: [11.0, 4.0, 0.45]
+        color: green
+    metrics: output/stage7/multicolor_blue/end_to_end_metrics.json
+
+  - name: green_open
+    instruction: 去绿色箱子旁边
+    target_color: green
+    target_truth: [10.0, 1.5, 0.45]
+    decoys:
+      - position: [6.0, 2.0, 0.45]
+        color: red
+      - position: [8.0, -1.0, 0.45]
+        color: blue
+    metrics: output/stage7/multicolor_green_v2/end_to_end_metrics.json
+
+  - name: yellow_open
+    instruction: 去黄色箱子旁边
+    target_color: yellow
+    target_truth: [10.0, 1.5, 0.45]
+    decoys:
+      - position: [6.0, 2.0, 0.45]
+        color: red
+      - position: [8.0, -1.0, 0.45]
+        color: blue
+    metrics: output/stage7/multicolor_yellow/end_to_end_metrics.json
+
+  - name: green_behind_wheelchair
+    instruction: 去绿色箱子旁边
+    target_color: green
+    target_truth: [11.0, 4.0, 0.45]
+    decoys:
+      - position: [9.0, 0.0, 0.45]
+        color: blue
+      - position: [7.0, -1.5, 0.45]
+        color: red
+    metrics: output/stage7/material_original_nav_verify/end_to_end_metrics.json

@@ -1,0 +1,5 @@
+# Lightweight dependencies for the CPU/unit-test suite.
+# The tests do not load Isaac Sim, CUDA, VLM weights, or audio models.
+numpy>=1.26
+PyYAML>=6.0
+scipy>=1.13

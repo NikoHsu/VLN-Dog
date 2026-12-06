@@ -1,0 +1,46 @@
+# 导航参数配置
+
+navigation:
+  # 全局规划 (A*)
+  global:
+    planner: "astar"
+    grid_resolution: 0.1        # m per cell
+    heuristic_weight: 1.2       # >1 加速搜索，但可能非最优
+    min_distance_to_goal: 0.3   # m
+    safety_dilation: 6          # cells, 默认 0.6 m；机器人 profile 会覆盖
+
+  # 局部规划 (DWA)
+  local:
+    planner: "dwa"
+    predict_time: 1.5           # s
+    dt: 0.1                     # s, 控制周期
+    max_linear_vel: 0.7         # m/s
+    max_reverse_goal_distance: 2.0  # m, 仅近距离微调允许倒车；远目标先掉头
+    turn_in_place_angle: 0.6    # rad, 远目标航向差超过该值时进入 U 形掉头
+    turn_linear_vel: 0.2        # m/s, 掉头时的低速前进速度，避免原地转不动
+    max_angular_vel: 1.2        # rad/s
+    lookahead: 1.5              # m, 路径跟踪前瞻
+    alpha_heading: 0.8          # 航向评分权重
+    alpha_clearance: 0.1        # 障碍间距评分权重
+    alpha_velocity: 0.2         # 速度评分权重
+    goal_tolerance:
+      pos: 0.3                  # m
+      yaw: 0.2                  # rad
+    obstacle_safety_distance: 0.3  # m, Go2 半宽 + 余量
+
+  # 避障
+    obstacle:
+      min_gap: 0.4              # m
+      lookahead: 1.5            # m, 与局部路径跟踪一致
+      costmap_size: [100, 100]  # cells
+      costmap_resolution: 0.1   # m/cell
+
+  # 地图 (2D 占用栅格)
+  map:
+    type: "occupancy_grid"
+    size: [76.15, 42.20]        # m, 世界范围
+    origin: [-47.03, -4.01]     # m, 栅格左下角世界坐标
+    resolution: 0.1             # m/cell
+    file: "output/stage5/hospital_grid.npy"
+    metadata: "output/stage5/hospital_grid_meta.json"
+    update_on_new_observation: true

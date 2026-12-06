@@ -1,0 +1,29 @@
+schema_version: 1
+name: nurse_green_return
+description: 先去护士站，再去轮椅后方绿色箱子，最后返回起点。
+
+scene:
+  start: [0.0, 0.0]
+  instruction: 去绿色箱子旁边
+  target_color: green
+  target: [11.0, 4.0, 0.45]
+  decoys:
+    - [9.0, 0.0, blue]
+    - [7.0, -1.5, red]
+
+goals:
+  - id: nurse_station
+    kind: pose
+    label: 护士站
+    # 接待台包围盒 y=2.83 起；该点在默认 8 格膨胀地图中可达且留有安全距离。
+    pose: [4.0, 1.8]
+
+  - id: green_behind_wheelchair
+    kind: tracked_target
+    label: 轮椅后方绿色箱子
+    standoff: 0.9
+
+  - id: return_start
+    kind: pose
+    label: 返回起点
+    pose: [0.0, 0.0]

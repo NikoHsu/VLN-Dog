@@ -1,0 +1,57 @@
+schema_version: 1
+
+profiles:
+  go2:
+    display_name: Unitree Go2
+    asset: go2
+    policy: checkpoints/go2_flat/physx_policy.pt
+    action_scale: 0.25
+    physics_dt: 0.005
+    policy_dt: 0.02
+    settle_steps: 100
+    initial_height: 0.4
+    camera_parent: base
+    camera_pos: [0.35, 0.0, 0.05]
+    camera_rot: [0.5, -0.5, 0.5, -0.5]
+    follow_camera_distance: 3.0
+    follow_camera_height: 0.95
+    follow_camera_side: 0.0
+    follow_camera_lookahead: 0.35
+    follow_camera_look_height: 0.22
+    scan_turn_mode: teleport
+    scan_turn_angular_vel: 0.8
+    scan_turn_tolerance_rad: 0.06
+    scan_turn_max_seconds: 6.0
+    scan_settle_policy_steps: 15
+    stance_overrides:
+      calf_joint: -1.3
+    foot_body_pattern: ".*_foot"
+    default_max_linear_vel: 0.5
+    safety_dilation_cells: 5
+
+  spot:
+    display_name: Boston Dynamics Spot
+    asset: spot
+    policy: checkpoints/spot/spot_policy.pt
+    action_scale: 0.2
+    physics_dt: 0.002
+    policy_dt: 0.02
+    settle_steps: 250
+    initial_height: 0.5
+    camera_parent: body
+    camera_pos: [0.55, 0.0, 0.08]
+    camera_rot: [0.5, -0.5, 0.5, -0.5]
+    follow_camera_distance: 4.2
+    follow_camera_height: 0.85
+    follow_camera_side: 0.0
+    follow_camera_lookahead: 0.80
+    follow_camera_look_height: 0.45
+    scan_turn_mode: policy
+    scan_turn_angular_vel: 0.6
+    scan_turn_tolerance_rad: 0.06
+    scan_turn_max_seconds: 6.0
+    scan_settle_policy_steps: 15
+    stance_overrides: {}
+    foot_body_pattern: ".*_foot"
+    default_max_linear_vel: 0.8
+    safety_dilation_cells: 6
