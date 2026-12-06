@@ -1,4 +1,4 @@
-# VLM-Dog: VLM 驱动的四足机器狗导航
+# VLN-Dog: VLM 驱动的四足机器狗导航
 
 基于 NVIDIA Isaac Lab、Unitree Go2 和 Qwen2.5-VL 的室内视觉语言导航原型。
 
