@@ -2,6 +2,8 @@
 
 基于 NVIDIA Isaac Lab、Unitree Go2 和 Qwen2.5-VL 的室内视觉语言导航原型。
 
+![VLM Demo](assets/vlm-demo.gif)
+
 项目把自然语言指令转换为目标位置，再通过 A*、DWA 和 locomotion policy
 驱动机器狗完成导航：
 
