@@ -4,6 +4,8 @@
 
 ![VLM Demo](assets/vlm-demo.gif)
 
+项目学习与代码阅读指南：[PROJECT_STUDY_GUIDE.md](PROJECT_STUDY_GUIDE.md)
+
 项目把自然语言指令转换为目标位置，再通过 A*、DWA 和 locomotion policy
 驱动机器狗完成导航：
 
