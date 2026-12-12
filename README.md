@@ -2,6 +2,8 @@
 
 基于 NVIDIA Isaac Lab、Unitree Go2 和 Qwen2.5-VL 的室内视觉语言导航原型。
 
+<https://www.bilibili.com/video/BV15V1xzbExH>
+
 ![VLM Demo](assets/vlm-demo.gif)
 
 项目学习与代码阅读指南：[PROJECT_STUDY_GUIDE.md](PROJECT_STUDY_GUIDE.md)
